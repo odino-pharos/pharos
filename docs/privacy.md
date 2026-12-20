@@ -4,132 +4,170 @@
 
 ---
 
-## Informativa sulla Privacy — Φάρος (Pharos)
+## Informativa sulla privacy — Φάρος (Pharos)
 
-**Ultimo aggiornamento:** 8 luglio 2026
+**Ultimo aggiornamento:** 20 dicembre 2026 · vale dalla versione 3.8.4
 
-### Chi siamo
+### Chi è il titolare
 
-Φάρος (Pharos) è un'applicazione Android gratuita, open source e senza pubblicità, sviluppata da Gilberto Odino Pasquariello ("lo Sviluppatore"). Il codice sorgente completo è pubblicamente disponibile e verificabile su GitHub: [github.com/odino-pharos/pharos](https://github.com/odino-pharos/pharos).
+Φάρος (Pharos) è un'applicazione Android gratuita e senza pubblicità, distribuita con licenza GPL-3.0. Lo Sviluppatore è quello identificato nella scheda dell'applicazione su Google Play ed è contattabile all'indirizzo **pharosapp.dev@gmail.com**.
 
-Questa informativa spiega in modo chiaro e completo come Pharos tratta i dati durante il suo utilizzo.
+### In breve
 
-### Il principio fondamentale
+- Φάρος funziona **interamente sul telefono**: non ha server e non invia nulla da sola.
+- La posizione serve solo a riconoscere la guida, in tempo reale, e **non viene mai salvata né inviata**.
+- L'unico dato che può arrivare allo Sviluppatore è il **diario tecnico**, e solo se sei tu a inviarlo con «Invia rapporto».
 
-**Pharos non raccoglie, non trasmette e non condivide alcun dato personale con lo Sviluppatore o con terze parti.** Tutti i dati generati dall'app restano esclusivamente memorizzati sul dispositivo dell'utente, nella memoria locale dell'applicazione. Nessun server esterno riceve mai informazioni da Pharos.
+### Dati trattati sul telefono
 
-### Dati trattati dall'app e dove restano
+Questi dati restano **solo sul tuo telefono** e si cancellano disinstallando l'app o con le funzioni di cancellazione presenti nell'app:
 
-**Posizione GPS.** Pharos utilizza la posizione GPS del dispositivo (inclusa in background) per rilevare la velocità di movimento e determinare quando attivare o disattivare il blocco dei dati mobili. Le coordinate vengono elaborate esclusivamente in tempo reale sul dispositivo e non vengono mai salvate, registrate, trasmesse o condivise in alcuna forma.
+- **Velocità e posizione GPS**, usate solo in tempo reale per riconoscere la guida, mai archiviate.
+- **Tragitti**: orari, durata, distanza e velocità massima stimata.
+- **Sensori di movimento**: statistiche che l'app impara sul telefono per riconoscere meglio la guida.
+- **Reti Wi-Fi conosciute**: solo impronte anonime e non reversibili, calcolate con un codice casuale proprio dell'installazione. Il nome delle reti non viene salvato.
+- **Diario tecnico di funzionamento** e **preferenze**.
 
-**Sessioni di guida.** Al termine di ogni sessione, l'app salva localmente (storage privato sul dispositivo) durata del tragitto, chilometri percorsi, orario di inizio e fine. Questi dati restano solo sul dispositivo, non vengono mai sincronizzati o inviati altrove, e sono cancellabili in qualsiasi momento disinstallando l'app o cancellando i dati dell'app dalle impostazioni Android.
+Non viene effettuato alcun trattamento automatizzato ai sensi dell'art. 22 del Regolamento UE 2016/679.
 
-**Funzione VPN locale.** Pharos utilizza l'API VpnService di Android per bloccare selettivamente il traffico dati di alcune app durante la guida (eccetto navigazione e musica). Questa funzione opera interamente in locale: non instrada, non intercetta, non registra e non trasmette alcun traffico verso server dello Sviluppatore o terzi.
+### Blocco dei dati (VPN locale)
+
+Durante la guida Φάρος usa il servizio VpnService di Android per **bloccare** il traffico internet di alcune app (navigatori, musica e app per l'ascolto restano libere). Il blocco avviene sul telefono: Φάρος non instrada il traffico verso server, non legge il contenuto delle comunicazioni e non lo registra.
+
+### Il diario tecnico («Invia rapporto»)
+
+Solo se lo scegli tu, dopo un avviso, puoi inviare allo Sviluppatore il diario tecnico tramite la tua app di posta elettronica.
+
+- **Cosa contiene:** orari, durate e chilometri dei tragitti e dati tecnici sul funzionamento dell'app e del telefono (per esempio il modello). **Non contiene posizioni geografiche**, nomi o contenuti delle tue app.
+- **Insieme al diario** arriva l'indirizzo email da cui lo invii.
+- **Base giuridica:** il tuo consenso, espresso con l'invio volontario e revocabile in ogni momento chiedendo la cancellazione.
+- **Finalità:** solo diagnosticare e correggere malfunzionamenti.
+- **Chi lo tratta:** per l'analisi tecnica il diario può essere elaborato, separato dall'indirizzo del mittente e quindi senza dati identificativi diretti, anche con strumenti informatici di fornitori di servizi che operano per conto dello Sviluppatore. Non è venduto né comunicato a terzi per altre finalità.
+- **Quanto tempo:** analizzato e cancellato nel più breve tempo possibile, e comunque **entro 30 giorni** dalla ricezione, o prima se lo chiedi.
+
+Allo stesso modo, i messaggi che invii volontariamente allo Sviluppatore sono usati solo per risponderti.
 
 ### Permessi richiesti
 
-| Permesso | Finalità | Dati inviati a server esterni |
+| Permesso | A cosa serve | Dati inviati all'esterno |
 |---|---|---|
-| Posizione (precisa/approssimativa/background) | Rilevare la velocità | Nessuno |
-| Servizio in primo piano (localizzazione) | Monitoraggio GPS durante la guida | Nessuno |
-| Notifiche | Mostrare lo stato di Pharos | Nessuno |
-| Vibrazione | Feedback tattile | Nessuno |
-| Avvio automatico al riavvio | Funzionamento continuo | Nessuno |
-| Esclusione ottimizzazione batteria | Evitare interruzioni durante la guida | Nessuno |
-| Accesso VPN locale | Blocco dati selettivo come sopra descritto | Nessuno |
-| Internet | Riservato a future funzionalità (es. verifica aggiornamenti); attualmente inutilizzato | Nessuno attualmente |
+| Posizione (precisa, approssimativa, in background) | Riconoscere la guida e misurare la velocità | Nessuno |
+| Riconoscimento dell'attività fisica | Contare i passi per riconoscere quando cammini | Nessuno |
+| Servizio in primo piano | Restare attiva durante la guida | Nessuno |
+| VPN locale | Bloccare i dati di alcune app durante la guida | Nessuno |
+| Stato della rete e del Wi-Fi | Riconoscere le reti conosciute (solo impronte anonime) | Nessuno |
+| Notifiche e «Non disturbare» | Mostrare lo stato di Φάρος | Nessuno |
+| Avvio automatico e batteria | Ripartire dopo il riavvio, evitare interruzioni | Nessuno |
+| Vibrazione | Avvisi tattili | Nessuno |
+| Internet | Requisito tecnico del servizio VPN; Φάρος non lo usa per inviare dati | Nessuno |
 
-Pharos **non richiede** l'accesso a contatti, fotocamera, microfono, SMS, file personali o account Google.
+Φάρος **non chiede** accesso a contatti, fotocamera, microfono, SMS, file personali o account.
 
 ### Servizi di terze parti
 
-Pharos **non integra alcun SDK di terze parti**: nessun analytics, nessun crash reporting, nessuna pubblicità, nessun tracciamento. L'elenco completo delle librerie è pubblico nel file `pubspec.yaml` del repository GitHub.
+Φάρος **non contiene SDK di terze parti**: niente statistiche d'uso, niente pubblicità, niente tracciamento.
 
-### Account utente
+### Account
 
-Pharos **non richiede alcuna registrazione, login o account**.
+Φάρος **non richiede** registrazione né account.
 
 ### Donazioni
 
-Pharos offre facoltativamente la possibilità di sostenere il progetto tramite Ko-fi o PayPal. Queste transazioni avvengono interamente su tali piattaforme esterne, secondo le loro rispettive informative; Pharos non riceve né elabora dati di pagamento.
+Puoi sostenere il progetto con Ko-fi. Il pagamento avviene interamente su Ko-fi, secondo la sua informativa; Φάρος non riceve né tratta dati di pagamento.
 
 ### Minori
 
-Pharos non è rivolta specificamente a minori e non raccoglie consapevolmente dati di minori, coerentemente col fatto che non raccoglie dati di alcun utente.
+Φάρος non è rivolta ai minori.
 
-### Diritti dell'utente (GDPR)
+### I tuoi diritti
 
-Poiché Pharos non raccoglie né conserva alcun dato personale su server esterni, l'utente ha già il pieno controllo dei propri dati, che risiedono unicamente sul proprio dispositivo. Disinstallare l'app o cancellare i suoi dati rimuove definitivamente ogni informazione generata da Pharos.
+Puoi chiedere in ogni momento l'accesso ai tuoi dati o la loro cancellazione scrivendo a **pharosapp.dev@gmail.com**. Hai diritto di proporre reclamo al Garante per la protezione dei dati personali.
 
-### Modifiche a questa informativa
+### Modifiche
 
-Eventuali aggiornamenti futuri saranno pubblicati su questa stessa pagina, con la data aggiornata in cima al documento.
-
-### Contatti
-
-Per domande su questa informativa: [github.com/odino-pharos/pharos](https://github.com/odino-pharos/pharos).
+Gli aggiornamenti di questa informativa sono pubblicati su questa pagina, con la data in cima.
 
 ---
 
 ## Privacy Policy — Φάρος (Pharos)
 
-**Last updated:** July 8, 2026
+**Last updated:** 20 December 2026 · applies from version 3.8.4
 
-### About Us
+### Data controller
 
-Φάρος (Pharos) is a free, open-source, ad-free Android application developed by Gilberto Odino Pasquariello ("the Developer"). The complete source code is publicly available on GitHub: [github.com/odino-pharos/pharos](https://github.com/odino-pharos/pharos).
+Φάρος (Pharos) is a free, ad-free Android application released under the GPL-3.0 licence. The Developer is the one identified in the app's Google Play listing and can be reached at **pharosapp.dev@gmail.com**.
 
-### The Core Principle
+### In short
 
-**Pharos does not collect, transmit, or share any personal data with the Developer or with third parties.** All data generated by the app remains stored exclusively on the user's device. No external server ever receives information from Pharos.
+- Φάρος works **entirely on the phone**: it has no servers and sends nothing on its own.
+- Location is used only to recognise driving, in real time, and is **never stored or sent**.
+- The only data that can reach the Developer is the **technical log**, and only if you send it yourself with «Send report».
 
-### Data Handled by the App and Where It Stays
+### Data processed on the phone
 
-**GPS Location.** Pharos uses the device's GPS location (including in the background) to detect movement speed and determine when to activate or deactivate mobile data blocking. Coordinates are processed exclusively in real time on the device and are never saved, logged, transmitted, or shared.
+This data stays **only on your phone** and is deleted by uninstalling the app or with the deletion functions in the app:
 
-**Driving Sessions.** At the end of each session, the app locally saves (private storage on the device) trip duration, kilometers traveled, and start/end time. This data stays on the device only, is never synced or sent elsewhere, and can be deleted anytime by uninstalling the app or clearing its data from Android settings.
+- **GPS speed and position**, used only in real time to recognise driving, never stored.
+- **Trips**: times, duration, distance and estimated maximum speed.
+- **Motion sensors**: statistics the app learns on the phone to recognise driving better.
+- **Known Wi-Fi networks**: only anonymous, irreversible fingerprints computed with a random code specific to the installation. Network names are not stored.
+- **Technical operating log** and **preferences**.
 
-**Local VPN Function.** Pharos uses Android's VpnService API to selectively block data traffic from certain apps while driving (except navigation and music apps). This operates entirely locally: it does not route, intercept, log, or transmit any traffic to Developer or third-party servers.
+No automated processing within the meaning of Art. 22 of EU Regulation 2016/679 is carried out.
 
-### Permissions Requested
+### Data blocking (local VPN)
 
-| Permission | Purpose | Data sent to external servers |
+While you drive, Φάρος uses Android's VpnService to **block** internet traffic for some apps (navigation, music and listening apps stay free). Blocking happens on the phone: Φάρος does not route traffic to any server, does not read the content of communications and does not log it.
+
+### The technical log («Send report»)
+
+Only if you choose to, after a notice, you can send the technical log to the Developer through your email app.
+
+- **What it contains:** times, durations and kilometres of trips and technical data on how the app and the phone work (for example the model). **It contains no geographic positions**, names or content of your apps.
+- **Together with the log** comes the email address you send it from.
+- **Legal basis:** your consent, given by sending it voluntarily and revocable at any time by asking for deletion.
+- **Purpose:** only to diagnose and fix malfunctions.
+- **Who processes it:** for technical analysis the log may be processed, separated from the sender's address and therefore without direct identifiers, including with IT tools of service providers acting on behalf of the Developer. It is not sold or disclosed to third parties for other purposes.
+- **How long:** analysed and deleted as soon as possible, and in any case **within 30 days** of receipt, or earlier if you ask.
+
+Likewise, messages you send voluntarily to the Developer are used only to reply to you.
+
+### Permissions requested
+
+| Permission | What it is for | Data sent outside |
 |---|---|---|
-| Location (fine/coarse/background) | Detect movement speed | None |
-| Foreground service (location) | GPS monitoring while driving | None |
-| Notifications | Show Pharos status | None |
-| Vibration | Haptic feedback | None |
-| Auto-start on boot | Continuous operation | None |
-| Battery optimization exemption | Prevent interruptions while driving | None |
-| Local VPN access | Selective data blocking as described above | None |
-| Internet | Reserved for future features (e.g. update checks); currently unused | None currently |
+| Location (fine, coarse, background) | Recognise driving and measure speed | None |
+| Physical activity recognition | Count steps to recognise when you walk | None |
+| Foreground service | Stay active while driving | None |
+| Local VPN | Block data for some apps while driving | None |
+| Network and Wi-Fi state | Recognise known networks (anonymous fingerprints only) | None |
+| Notifications and «Do not disturb» | Show Φάρος status | None |
+| Auto-start and battery | Restart after reboot, avoid interruptions | None |
+| Vibration | Haptic alerts | None |
+| Internet | Technical requirement of the VPN service; Φάρος does not use it to send data | None |
 
-Pharos **does not request** access to contacts, camera, microphone, SMS, personal files, or Google accounts.
+Φάρος **does not request** access to contacts, camera, microphone, SMS, personal files or accounts.
 
-### Third-Party Services
+### Third-party services
 
-Pharos **does not integrate any third-party SDK**: no analytics, no crash reporting, no advertising, no tracking. The complete list of libraries is publicly available in the `pubspec.yaml` file of the GitHub repository.
+Φάρος **contains no third-party SDKs**: no usage statistics, no advertising, no tracking.
 
-### User Accounts
+### Accounts
 
-Pharos **does not require any registration, login, or account**.
+Φάρος **requires no** registration or account.
 
 ### Donations
 
-Pharos optionally offers the possibility to support the project via Ko-fi or PayPal. These transactions take place entirely on those external platforms; Pharos does not receive or process any payment data.
+You can support the project through Ko-fi. Payment takes place entirely on Ko-fi, under its own policy; Φάρος does not receive or process payment data.
 
 ### Children
 
-Pharos is not specifically directed at children and does not knowingly collect data from minors, consistent with the fact that it does not collect data from any user.
+Φάρος is not directed at children.
 
-### User Rights (GDPR)
+### Your rights
 
-Since Pharos does not collect or store any personal data on external servers, the user already has full control over their own data, which resides solely on their device. Uninstalling the app or clearing its data permanently removes all information generated by Pharos.
+You can request access to or deletion of your data at any time by writing to **pharosapp.dev@gmail.com**. You have the right to lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali).
 
-### Changes to This Policy
+### Changes
 
-Future updates will be published on this same page, with the last-updated date at the top of the document.
-
-### Contact
-
-For questions about this policy: [github.com/odino-pharos/pharos](https://github.com/odino-pharos/pharos).
+Updates to this policy are published on this page, with the date at the top.
