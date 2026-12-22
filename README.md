@@ -1,13 +1,9 @@
-<div align="center">
-
 # Φάρος · Pharos
 
-**L'app che blocca i dati mobili mentre guidi, in silenzio.**
-**The app that blocks mobile data while you drive, silently.**
+**L'app che blocca i dati dei social mentre guidi, in silenzio.**
+*The app that blocks social media data while you drive, silently.*
 
-*Calm technology · Privacy-first · Open Source · GPL-3.0*
-
-</div>
+Calm technology · Privacy-first · Open Source · GPL-3.0
 
 ---
 
@@ -15,37 +11,43 @@
 
 ### Cos'è Φάρος
 
-Φάρος è un'app Android gratuita e open source che **blocca automaticamente il traffico dati mobile** mentre guidi, attraverso una VPN puramente locale. Nessun server, nessuna raccolta dati, nessuna pubblicità.
+Φάρος è un'app Android gratuita che, mentre guidi, blocca il traffico dati delle app che distraggono. Il blocco passa da una VPN che lavora solo dentro il telefono: niente server, niente account, niente pubblicità.
 
 Come un faro: non insegue, non suona, non pretende. Sta lì, fa la sua luce, e chi naviga la usa quando serve.
 
 ### Come funziona
 
-- Rileva la guida tramite GPS: velocità sopra soglia per 15 secondi **e** spostamento reale di almeno 100 metri (doppia condizione contro le false attivazioni da fermo).
-- Attiva una VPN locale che blocca il traffico dati di social, messaggi e video.
-- **Navigatori e app musicali restano sempre liberi** — criterio "orecchie sì, occhi no": è ammesso ciò che si usa senza distogliere lo sguardo dalla strada.
-- Un annuncio vocale calmo ti avvisa quando il blocco si attiva o si libera, senza dover guardare lo schermo.
-- Quando ti fermi, dopo qualche minuto puoi terminare il viaggio con un tocco.
+- **In attesa consuma pochissimo.** Ascolta solo i sensori di movimento e accende il GPS solo quando sembra che tu stia guidando.
+- **Conferma con il GPS** prima di bloccare. Servono una velocità da veicolo e uno spostamento reale, così il telefono fermo non fa partire il blocco.
+- **Blocca i dati di social, messaggi e video.** Navigatori, musica, podcast e telefonate restano liberi. Il criterio è *orecchie sì, occhi no*: passa ciò che si usa senza togliere lo sguardo dalla strada. Gli assistenti vocali con intelligenza artificiale hanno un interruttore a parte.
+- **Avvisi a voce o con un suono**, a tua scelta, quando il blocco si accende o si spegne.
+- **Una pausa quando serve.** La barra rossa nell'app o il gesto d'emergenza fermano il blocco per 15 minuti, poi Φάρος riparte da sola.
+- **Si chiude da sola all'arrivo.** Riconosce, per esempio, la rete Wi-Fi di casa o i passi a piedi dopo la sosta.
 
-### Filosofia: le tre assenze
+### Le tre assenze
 
-- **Nessuna pubblicità** — la tua attenzione non è in vendita.
-- **Nessuna sorveglianza** — non ti guardiamo, ti proteggiamo.
-- **Nessun segreto** — il codice è aperto, perché la fiducia si prova, non si chiede.
+- **Nessuna pubblicità**: la tua attenzione non è in vendita.
+- **Nessuna sorveglianza**: niente account, niente server, niente dati inviati a nessuno. Il diario tecnico resta sul telefono e lo condividi solo se lo decidi tu.
+- **Nessun segreto**: il codice è aperto, perché la fiducia si prova, non si chiede.
+
+### Un aiuto, non una garanzia
+
+Φάρος aiuta a non farsi distrarre, ma non rende sicura la guida e non sostituisce l'attenzione di chi guida. Può non accorgersi di un viaggio o accendersi per sbaglio: per questo ha la pausa e dichiara i suoi limiti nel manuale dell'app.
 
 ### Perché open source
 
-Φάρος chiede il permesso di vedere il traffico dati del telefono. Un'app così non deve chiedere fiducia sulla parola: deve darne la prova. Il codice pubblico è quella prova — chiunque può leggerlo e verificare che l'app fa solo ciò che promette.
+Φάρος chiede il permesso di gestire il traffico dati del telefono. Un'app così non deve chiedere fiducia sulla parola: deve darne la prova. Il codice pubblico è quella prova: chiunque può leggerlo e verificare che l'app fa solo ciò che promette.
 
-La licenza **GPL-3.0** garantisce che il codice resti libero per sempre: chiunque può usarlo e modificarlo, ma ogni versione derivata deve restare a sua volta open source.
+La licenza GPL-3.0 garantisce che il codice resti libero: chiunque può usarlo e modificarlo, ma ogni versione derivata deve restare a sua volta open source.
 
-### Stato del progetto
+### Codice sorgente
 
-Φάρος è in sviluppo attivo. Questo repository contiene il codice sorgente completo (Flutter/Dart per l'interfaccia, Kotlin nativo per il servizio di localizzazione e la VPN locale).
+Il codice sorgente di ogni versione pubblicata su Google Play è in questo repository: Flutter/Dart per l'interfaccia, Kotlin per i servizi e la VPN locale.
 
-### Licenza
+### Privacy e licenza
 
-GNU General Public License v3.0 — vedi il file [LICENSE](LICENSE).
+- Informativa privacy: [italiano](docs/privacy-it.md) · [English](docs/privacy-en.md)
+- Licenza: GNU General Public License v3.0, vedi il file [LICENSE](LICENSE).
 
 ---
 
@@ -53,42 +55,44 @@ GNU General Public License v3.0 — vedi il file [LICENSE](LICENSE).
 
 ### What is Φάρος
 
-Φάρος is a free, open-source Android app that **automatically blocks mobile data traffic** while you drive, through a purely local VPN. No servers, no data collection, no advertising.
+Φάρος is a free Android app that blocks the data traffic of distracting apps while you drive. The block runs through a VPN that works only inside the phone: no servers, no accounts, no advertising.
 
 Like a lighthouse: it chases no one, makes no sound, demands nothing. It stands there, gives its light, and whoever sails uses it when needed.
 
 ### How it works
 
-- Detects driving via GPS: speed above threshold for 15 seconds **and** real displacement of at least 100 metres (a double condition against false activations while stationary).
-- Activates a local VPN that blocks data traffic for social media, messaging and video apps.
-- **Navigation and music apps always stay free** — the "ears yes, eyes no" criterion: whatever can be used without taking your eyes off the road is allowed.
-- A calm voice announcement tells you when the block activates or is released, without needing to look at the screen.
-- Once stopped, after a few minutes you can end the trip with a tap.
+- **Uses very little battery while waiting.** It listens only to the motion sensors and turns on GPS only when it looks like you are driving.
+- **Confirms with GPS** before blocking. It needs a vehicle speed and a real change of position, so a phone lying still does not start the block.
+- **Blocks social media, messaging and video data.** Navigation, music, podcasts and phone calls stay free. The rule is *ears yes, eyes no*: whatever you can use without taking your eyes off the road is allowed. AI voice assistants have a switch of their own.
+- **Voice or sound notices**, as you choose, when the block turns on or off.
+- **A pause when you need it.** The red bar in the app or the emergency gesture stops the block for 15 minutes, then Φάρος restarts by itself.
+- **Closes by itself when you arrive.** For example, it recognises your home Wi-Fi network or your steps on foot after the stop.
 
-### Philosophy: the three absences
+### The three absences
 
-- **No advertising** — your attention is not for sale.
-- **No surveillance** — we do not watch you, we protect you.
-- **No secrets** — the code is open, because trust is proven, not requested.
+- **No advertising**: your attention is not for sale.
+- **No surveillance**: no accounts, no servers, no data sent to anyone. The technical diary stays on the phone and you share it only if you decide to.
+- **No secrets**: the code is open, because trust is proven, not requested.
+
+### A help, not a guarantee
+
+Φάρος helps you avoid distractions, but it does not make driving safe and does not replace the driver's attention. It may miss a trip or turn on by mistake: that is why it has a pause and states its limits in the in-app manual.
 
 ### Why open source
 
-Φάρος asks permission to see the phone's data traffic. An app like this shouldn't ask for trust on faith: it should provide proof. The public code is that proof — anyone can read it and verify the app does only what it promises.
+Φάρος asks permission to manage the phone's data traffic. An app like this shouldn't ask for trust on faith: it should provide proof. The public code is that proof: anyone can read it and check that the app does only what it promises.
 
-The **GPL-3.0** license ensures the code stays free forever: anyone can use and modify it, but any derived version must itself remain open source.
+The GPL-3.0 license keeps the code free: anyone can use and modify it, but any derived version must itself remain open source.
 
-### Project status
+### Source code
 
-Φάρος is under active development. This repository contains the full source code (Flutter/Dart for the interface, native Kotlin for the location service and local VPN).
+The source code of every version released on Google Play is in this repository: Flutter/Dart for the interface, Kotlin for the services and the local VPN.
 
-### License
+### Privacy and license
 
-GNU General Public License v3.0 — see the [LICENSE](LICENSE) file.
+- Privacy policy: [italiano](docs/privacy-it.md) · [English](docs/privacy-en.md)
+- License: GNU General Public License v3.0, see the [LICENSE](LICENSE) file.
 
 ---
 
-<div align="center">
-
 *Un faro acceso per chi ti aspetta. · A lighthouse lit for those who wait for you.*
-
-</div>
