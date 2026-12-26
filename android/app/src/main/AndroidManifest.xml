@@ -1,0 +1,216 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="Pharos"
+        android:name="${applicationName}"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/pharos_regole_backup"
+        android:icon="@mipmap/ic_launcher">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".DriveService"
+            android:exported="false"
+            android:foregroundServiceType="location"
+            android:stopWithTask="false" />
+        <service
+            android:name=".AutoStartService"
+            android:exported="false"
+            android:foregroundServiceType="location"
+            android:stopWithTask="false" />
+        <service
+            android:name=".PharosVpnService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Blocco dati durante la guida per sicurezza stradale" />
+            <meta-data
+                android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
+                android:value="false" />
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".NotificaToltaReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".SvegliaReceiver"
+            android:exported="false" />
+        <service
+            android:name=".RipartenzaJob"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
+        <receiver
+            android:name=".GestoRispostaReceiver"
+            android:exported="false" />
+
+        <meta-data android:name="flutterEmbedding" android:value="2" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/pharos_paths" />
+        </provider>
+    </application>
+
+    <queries>
+        <package android:name="com.miui.securitycenter"/>
+        <package android:name="com.coloros.safecenter"/>
+        <package android:name="com.oppo.safe"/>
+        <package android:name="com.vivo.permissionmanager"/>
+        <package android:name="com.iqoo.secure"/>
+        <package android:name="com.huawei.systemmanager"/>
+        <package android:name="com.asus.mobilemanager"/>
+        <package android:name="com.samsung.android.lool"/>
+        <package android:name="com.mediatek.duraspeed"/>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="http"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
+        <package android:name="com.google.android.apps.maps"/>
+        <package android:name="com.waze"/>
+        <package android:name="com.tomtom.speedcams"/>
+        <package android:name="com.tomtom.gplay.navapp"/>
+        <package android:name="com.here.app.maps"/>
+        <package android:name="de.sygic.aura"/>
+        <package android:name="com.sygic.aura"/>
+        <package android:name="com.inrix.android"/>
+        <package android:name="ru.yandex.yandexnavi"/>
+        <package android:name="ru.yandex.yandexmaps"/>
+        <package android:name="com.mapfactor.navigator"/>
+        <package android:name="net.osmand.plus"/>
+        <package android:name="net.osmand"/>
+        <package android:name="app.organicmaps"/>
+        <package android:name="com.garmin.android.apps.connectmobile"/>
+        <package android:name="de.telekom.navigator"/>
+        <package android:name="com.navngo.igo.javaclient"/>
+        <package android:name="cz.aponia.bor3"/>
+        <package android:name="com.amazon.mp3"/>
+        <package android:name="com.spotify.music"/>
+        <package android:name="com.google.android.apps.youtube.music"/>
+        <package android:name="com.apple.android.music"/>
+        <package android:name="deezer.android.app"/>
+        <package android:name="com.aspiro.tidal"/>
+        <package android:name="com.audible.application"/>
+        <package android:name="com.soundcloud.android"/>
+        <package android:name="com.bambuna.podcastaddict"/>
+        <package android:name="tunein.player"/>
+        <package android:name="com.clearchannel.iheartradio.controller"/>
+        <package android:name="it.rai.play.radio"/>
+        <package android:name="com.google.android.projection.gearhead"/>
+        <package android:name="com.google.android.gms"/>
+        <package android:name="com.google.android.gsf"/>
+        <package android:name="com.android.vending"/>
+        <package android:name="com.google.android.googlequicksearchbox"/>
+        <package android:name="com.google.android.apps.docs"/>
+        <package android:name="com.google.android.deskclock"/>
+        <package android:name="com.sec.android.app.clockpackage"/>
+        <package android:name="com.android.systemui"/>
+        <package android:name="com.google.android.ims"/>
+        <package android:name="com.samsung.android.app.routines"/>
+        <package android:name="com.sec.android.app.launcher"/>
+        <package android:name="com.google.android.dialer"/>
+        <package android:name="com.samsung.android.dialer"/>
+        <package android:name="com.google.android.apps.wellbeing"/>
+        <package android:name="com.samsung.android.messaging"/>
+        <package android:name="com.google.android.apps.messaging"/>
+        <package android:name="com.sec.android.app.shealth"/>
+        <package android:name="com.google.android.apps.safetyhub"/>
+        <package android:name="com.android.emergency"/>
+        <package android:name="com.google.android.marvin.talkback"/>
+        <package android:name="com.google.android.apps.kids.familylink"/>
+        <package android:name="com.google.android.apps.kids.familylinkhelper"/>
+        <package android:name="com.microsoft.familysafety"/>
+        <package android:name="com.symantec.familysafety"/>
+        <package android:name="uk.co.novaware.telepass.android"/>
+        <package android:name="it.unipolsai.move"/>
+        <package android:name="it.autostrade.hma"/>
+        <package android:name="net.easypark.android"/>
+        <package android:name="net.pluservice.myCicero"/>
+        <package android:name="com.eni.enilive"/>
+        <package android:name="it.italianapetroli.drive.android"/>
+        <package android:name="com.enel.mobile.recharge2"/>
+        <package android:name="com.bepower.BeCharge"/>
+        <package android:name="com.cleevio.ionity.android.app"/>
+        <package android:name="com.xitaso.plugsurfing"/>
+        <package android:name="it.aci.informatica.ACISpace"/>
+        <package android:name="com.google.android.apps.walletnfcrel"/>
+        <package android:name="com.samsung.android.spay"/>
+        <package android:name="com.posteitaliane.spim"/>
+        <package android:name="it.Beta80Group.whereareu"/>
+        <package android:name="com.loudtalks"/>
+        <package android:name="com.google.android.apps.bard"/>
+        <package android:name="com.openai.chatgpt"/>
+        <package android:name="com.anthropic.claude"/>
+        <package android:name="com.microsoft.copilot"/>
+        <package android:name="com.google.android.apps.labs.language.tailwind"/>
+        <intent><action android:name="android.media.browse.MediaBrowserService"/></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+        <intent><action android:name="androidx.car.app.CarAppService"/></intent>
+        <intent><action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE"/></intent>
+        <intent><action android:name="android.accessibilityservice.AccessibilityService"/></intent>
+        <intent><action android:name="android.intent.action.DIAL"/></intent>
+    </queries>
+
+</manifest>
